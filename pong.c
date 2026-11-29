@@ -58,9 +58,25 @@ int main() {
         bolaX += dx;
         bolaY += dy;
 
-        // Colisao com as paredes superior e inferior
+        // Colisao com as paredes
         if (bolaY <= 1 || bolaY >= ALTURA - 1) {
             dy = -dy;
+        }
+
+        // Colisao com a raquete esquerda
+        if (bolaX == 3 && dx < 0 &&
+            bolaY >= jogador1 &&
+            bolaY < jogador1 + RAQUETE) {
+
+            dx = -dx;
+        }
+
+        // Colisao com a raquete direita
+        if (bolaX == LARGURA - 3 && dx > 0 &&
+            bolaY >= jogador2 &&
+            bolaY < jogador2 + RAQUETE) {
+
+            dx = -dx;
         }
 
         // Reiniciar a bola ao sair pelas laterais
