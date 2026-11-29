@@ -10,46 +10,75 @@ int main() {
     // Posicao inicial das raquetes
     int jogador1 = (ALTURA - RAQUETE) / 2;
     int jogador2 = (ALTURA - RAQUETE) / 2;
+    int tecla;
 
     // Configurar o terminal
     initscr();
     noecho();
     cbreak();
     curs_set(0);
+    keypad(stdscr, TRUE);
+    nodelay(stdscr, TRUE);
 
-    // Desenhar as bordas horizontais
-    for (int x = 0; x <= LARGURA; x++) {
-        mvaddch(0, x, '-');
-        mvaddch(ALTURA, x, '-');
+    // Loop principal do jogo
+    while (1) {
+
+        erase();
+
+        // Capturar tecla pressionada
+        tecla = getch();
+
+        // Sair do jogo
+        if (tecla == 'q')
+            break;
+
+        // Movimentar jogador 1
+        if (tecla == 'w' && jogador1 > 1)
+            jogador1--;
+
+        if (tecla == 's' && jogador1 < ALTURA - RAQUETE)
+            jogador1++;
+
+        // Movimentar jogador 2
+        if (tecla == KEY_UP && jogador2 > 1)
+            jogador2--;
+
+        if (tecla == KEY_DOWN && jogador2 < ALTURA - RAQUETE)
+            jogador2++;
+
+        // Desenhar bordas horizontais
+        for (int x = 0; x <= LARGURA; x++) {
+            mvaddch(0, x, '-');
+            mvaddch(ALTURA, x, '-');
+        }
+
+        // Desenhar bordas verticais
+        for (int y = 1; y < ALTURA; y++) {
+            mvaddch(y, 0, '|');
+            mvaddch(y, LARGURA, '|');
+        }
+
+        // Desenhar linha central
+        for (int y = 1; y < ALTURA; y++) {
+            mvaddch(y, LARGURA / 2, ':');
+        }
+
+        // Desenhar as raquetes
+        for (int i = 0; i < RAQUETE; i++) {
+            mvaddch(jogador1 + i, 2, ACS_CKBOARD);
+            mvaddch(jogador2 + i, LARGURA - 2, ACS_CKBOARD);
+        }
+
+        // Exibir controles
+        mvprintw(ALTURA + 2, 0,
+                 "W/S | Setas | Q para sair");
+
+        // Atualizar a tela
+        refresh();
+
+        // Controlar velocidade do loop
+        napms(30);
     }
-
-    // Desenhar as bordas verticais
-    for (int y = 1; y < ALTURA; y++) {
-        mvaddch(y, 0, '|');
-        mvaddch(y, LARGURA, '|');
-    }
-
-    // Desenhar a linha central
-    for (int y = 1; y < ALTURA; y++) {
-        mvaddch(y, LARGURA / 2, ':');
-    }
-
-    // Desenhar a raquete do jogador 1
-    for (int i = 0; i < RAQUETE; i++) {
-        mvaddch(jogador1 + i, 2, ACS_CKBOARD);
-    }
-
-    // Desenhar a raquete do jogador 2
-    for (int i = 0; i < RAQUETE; i++) {
-        mvaddch(jogador2 + i, LARGURA - 2, ACS_CKBOARD);
-    }
-
-    // Exibir mensagem
-    mvprintw(ALTURA + 2, 0,
-             "Pressione qualquer tecla para sair.");
-
-    refresh();
-    getch();
 
     endwin();
 
