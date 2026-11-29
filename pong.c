@@ -16,6 +16,10 @@ int main() {
     int bolaX = LARGURA / 2;
     int bolaY = ALTURA / 2;
 
+    // Direcao da bola
+    int dx = 1;
+    int dy = 1;
+
     // Configurar o terminal
     initscr();
     noecho();
@@ -50,6 +54,18 @@ int main() {
         if (tecla == KEY_DOWN && jogador2 < ALTURA - RAQUETE)
             jogador2++;
 
+        // Movimentar a bola
+        bolaX += dx;
+        bolaY += dy;
+
+        // Reiniciar a bola ao atingir os limites
+        if (bolaX <= 0 || bolaX >= LARGURA ||
+            bolaY <= 0 || bolaY >= ALTURA) {
+
+            bolaX = LARGURA / 2;
+            bolaY = ALTURA / 2;
+        }
+
         // Desenhar bordas horizontais
         for (int x = 0; x <= LARGURA; x++) {
             mvaddch(0, x, '-');
@@ -82,7 +98,7 @@ int main() {
 
         refresh();
 
-        napms(30);
+        napms(80);
     }
 
     endwin();
