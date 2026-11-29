@@ -12,6 +12,10 @@ int main() {
     int jogador2 = (ALTURA - RAQUETE) / 2;
     int tecla;
 
+    // Posicao inicial da bola
+    int bolaX = LARGURA / 2;
+    int bolaY = ALTURA / 2;
+
     // Configurar o terminal
     initscr();
     noecho();
@@ -69,14 +73,15 @@ int main() {
             mvaddch(jogador2 + i, LARGURA - 2, ACS_CKBOARD);
         }
 
+        // Desenhar a bola
+        mvaddch(bolaY, bolaX, 'O');
+
         // Exibir controles
         mvprintw(ALTURA + 2, 0,
                  "W/S | Setas | Q para sair");
 
-        // Atualizar a tela
         refresh();
 
-        // Controlar velocidade do loop
         napms(30);
     }
 
