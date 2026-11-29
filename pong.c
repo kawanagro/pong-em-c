@@ -58,12 +58,16 @@ int main() {
         bolaX += dx;
         bolaY += dy;
 
-        // Reiniciar a bola ao atingir os limites
-        if (bolaX <= 0 || bolaX >= LARGURA ||
-            bolaY <= 0 || bolaY >= ALTURA) {
+        // Colisao com as paredes superior e inferior
+        if (bolaY <= 1 || bolaY >= ALTURA - 1) {
+            dy = -dy;
+        }
 
+        // Reiniciar a bola ao sair pelas laterais
+        if (bolaX <= 0 || bolaX >= LARGURA) {
             bolaX = LARGURA / 2;
             bolaY = ALTURA / 2;
+            dx = -dx;
         }
 
         // Desenhar bordas horizontais
