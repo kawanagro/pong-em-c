@@ -6,7 +6,8 @@
 #define RAQUETE 4
 #define PONTOS_VITORIA 5
 
-int main() {
+// Funcao responsavel pela partida
+void jogar() {
 
     // Posicao inicial das raquetes
     int jogador1 = (ALTURA - RAQUETE) / 2;
@@ -25,24 +26,17 @@ int main() {
     int dx = 1;
     int dy = 1;
 
-    // Configurar o terminal
-    initscr();
-    noecho();
-    cbreak();
-    curs_set(0);
-    keypad(stdscr, TRUE);
     nodelay(stdscr, TRUE);
 
-    // Loop principal do jogo
+    // Loop principal da partida
     while (pontos1 < PONTOS_VITORIA &&
            pontos2 < PONTOS_VITORIA) {
 
         erase();
 
-        // Capturar tecla pressionada
         tecla = getch();
 
-        // Sair do jogo
+        // Voltar ao menu
         if (tecla == 'q')
             break;
 
@@ -136,12 +130,14 @@ int main() {
 
         // Exibir controles
         mvprintw(ALTURA + 2, 0,
-                 "W/S | Setas | Q para sair");
+                 "W/S | Setas | Q para voltar ao menu");
 
         refresh();
 
         napms(80);
     }
+
+    nodelay(stdscr, FALSE);
 
     // Verificar se existe um vencedor
     if (pontos1 >= PONTOS_VITORIA ||
@@ -157,21 +153,95 @@ int main() {
             mvprintw(8, 20, "Jogador 2 venceu!");
         }
 
-        // Exibir placar final
         mvprintw(10, 20, "Placar: %d x %d",
                  pontos1, pontos2);
 
-        mvprintw(13, 10,
-                 "Pressione qualquer tecla para sair.");
+        mvprintw(13, 5,
+                 "Pressione qualquer tecla para voltar ao menu.");
 
-        // Aguardar uma tecla
-        nodelay(stdscr, FALSE);
         flushinp();
         refresh();
         getch();
     }
+}
 
-    endwin();
+// Funcao responsavel pelas instrucoes
+void instrucoes() {
+
+    erase();
+
+    mvprintw(3, 20, "INSTRUCOES");
+
+    mvprintw(6, 5, "Jogador 1:");
+    mvprintw(7, 5, "W - Subir");
+    mvprintw(8, 5, "S - Descer");
+
+    mvprintw(10, 5, "Jogador 2:");
+    mvprintw(11, 5, "Seta para cima - Subir");
+    mvprintw(12, 5, "Seta para baixo - Descer");
+
+    mvprintw(14, 5, "Vence quem atingir %d pontos.",
+             PONTOS_VITORIA);
+
+    mvprintw(15, 5, "Q - Voltar ao menu durante a partida");
+
+    mvprintw(18, 5,
+             "Pressione qualquer tecla para voltar.");
+
+    refresh();
+    getch();
+}
+
+// Funcao principal
+int main() {
+
+    int opcao;
+
+    // Configurar o terminal
+    initscr();
+    noecho();
+    cbreak();
+    curs_set(0);
+    keypad(stdscr, TRUE);
+
+    // Loop do menu principal
+    while (1) {
+
+        nodelay(stdscr, FALSE);
+
+        erase();
+
+        // Titulo do jogo
+        mvprintw(3, 25, "P O N G");
+        mvprintw(5, 17, "Jogo desenvolvido em C");
+
+        // Opcoes do menu
+        mvprintw(8, 20, "1 - Jogar");
+        mvprintw(10, 20, "2 - Instrucoes");
+        mvprintw(12, 20, "3 - Sair");
+
+        mvprintw(15, 20, "Escolha uma opcao:");
+
+        refresh();
+
+        opcao = getch();
+
+        // Verificar opcao escolhida
+        switch (opcao) {
+
+            case '1':
+                jogar();
+                break;
+
+            case '2':
+                instrucoes();
+                break;
+
+            case '3':
+                endwin();
+                return 0;
+        }
+    }
 
     return 0;
 }
