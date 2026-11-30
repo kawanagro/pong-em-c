@@ -12,3 +12,5 @@ tstbibtela
 /pong
 /tstbibtela
 /tests/test_movimentacao
+
+/tests/test_fisica
