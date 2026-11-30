@@ -5,4 +5,10 @@ tstbibtela
 pong
 tstbibtela
 *.o
+*.a*.zip
 *.a
+*.zip
+
+/pong
+/tstbibtela
+/tests/test_movimentacao

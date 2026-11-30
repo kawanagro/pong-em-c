@@ -1,31 +1,35 @@
-
-# Makefile do projeto Pong em C
-
 CC = gcc
-CFLAGS = -Wall -Wextra
+CFLAGS = -Wall -Wextra -std=c99
 LIBS = -lncursesw
 
-.PHONY: all clean
+.PHONY: all clean test run debug
 
-# Compilar o projeto
 all: pong tstbibtela
 
-# Compilar o Pong
 pong: pong.c bibtela.h libbibtela.a
 	$(CC) $(CFLAGS) pong.c -o pong -L. -lbibtela $(LIBS)
 
-# Compilar o programa de teste
 tstbibtela: tstbibtela.c bibtela.h libbibtela.a
 	$(CC) $(CFLAGS) tstbibtela.c -o tstbibtela -L. -lbibtela $(LIBS)
 
-# Criar a biblioteca estatica
 libbibtela.a: bibtela.o
 	ar rcs libbibtela.a bibtela.o
 
-# Compilar a biblioteca
 bibtela.o: bibtela.c bibtela.h
 	$(CC) $(CFLAGS) -c bibtela.c -o bibtela.o
 
-# Remover arquivos compilados
+tests/test_movimentacao: tests/test_movimentacao.c libbibtela.a bibtela.h
+	$(CC) $(CFLAGS) tests/test_movimentacao.c -o tests/test_movimentacao -L. -lbibtela $(LIBS)
+
+test: tests/test_movimentacao
+	./tests/test_movimentacao
+
+run: pong
+	./pong
+
+debug:
+	$(MAKE) clean
+	$(MAKE) CFLAGS="$(CFLAGS) -g -O0" all
+
 clean:
-	rm -f pong tstbibtela *.o *.a
+	rm -f pong tstbibtela *.o *.a tests/test_movimentacao
