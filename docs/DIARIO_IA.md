@@ -95,3 +95,48 @@ A responsabilidade pela revisão, validação, compreensão e entrega do projeto
 ## 8. Anexos
 
 O histórico completo dos prompts utilizados deverá acompanhar este diário, incluindo as solicitações de correção, mensagens contendo códigos e demais interações realizadas durante o desenvolvimento.
+## Finalizacao automatizada
+
+Identificador: REGISTRO-FINAL-20261129-223113
+
+Data: 29/11/2026
+
+Horario: 22:31:13 (UTC-3)
+
+Modelo: ChatGPT GPT-6.2
+
+Integrante: Kawan Bezerra (confirmar autoria)
+
+Prompt original:
+
+> Faça tudo que tem que ser feito em um unico código.
+
+Objetivo: automatizar a organizacao, documentacao,
+compilacao, testes, versionamento e compactacao.
+
+Resultado: fornecimento de um script Bash.
+
+
+## Implementacao dos testes automatizados
+
+Identificador: REGISTRO-20261129-223804
+
+Data: 29/11/2026
+
+Horario: 22:38:04 (UTC-3)
+
+Modelo: ChatGPT GPT-6.2
+
+Integrante: Kawan Bezerra
+
+Prompt original:
+
+> Agora crie código para colocar o que falta, exemplo : Versão de teste
+
+Objetivo: implementar testes automatizados,
+organizar a versao de testes e finalizar
+a documentacao pendente.
+
+Resultado: fornecimento de codigo C para testes,
+Makefile atualizado, relatorio de testes e
+script de versionamento.
