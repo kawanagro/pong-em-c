@@ -5,17 +5,18 @@
 #define ALTURA 20
 #define RAQUETE 4
 #define PONTOS_VITORIA 5
+#define TOPO 2
 
 // Funcao principal da partida
 void jogar(void) {
-    int raquete1 = 8;
-    int raquete2 = 8;
+    int raquete1 = 10;
+    int raquete2 = 10;
 
     int pontos1 = 0;
     int pontos2 = 0;
 
     int bola_x = LARGURA / 2;
-    int bola_y = ALTURA / 2;
+    int bola_y = (TOPO + ALTURA) / 2;
 
     int dx = 1;
     int dy = 1;
@@ -39,7 +40,7 @@ void jogar(void) {
 
         // Movimentacao da primeira raquete
         if (tecla == 'w' || tecla == 'W') {
-            mover_cima(&raquete1, 1);
+            mover_cima(&raquete1, TOPO + 1);
         }
 
         if (tecla == 's' || tecla == 'S') {
@@ -48,7 +49,7 @@ void jogar(void) {
 
         // Movimentacao da segunda raquete
         if (tecla == KEY_UP) {
-            mover_cima(&raquete2, 1);
+            mover_cima(&raquete2, TOPO + 1);
         }
 
         if (tecla == KEY_DOWN) {
@@ -60,7 +61,9 @@ void jogar(void) {
         bola_y += dy;
 
         // Colisao com as paredes horizontais
-        if (bola_y <= 1 || bola_y >= ALTURA - 1) {
+        if (bola_y <= TOPO + 1 ||
+            bola_y >= ALTURA - 1) {
+
             dy = -dy;
         }
 
@@ -85,7 +88,7 @@ void jogar(void) {
             pontos2++;
 
             bola_x = LARGURA / 2;
-            bola_y = ALTURA / 2;
+            bola_y = (TOPO + ALTURA) / 2;
 
             dx = 1;
         }
@@ -95,21 +98,38 @@ void jogar(void) {
             pontos1++;
 
             bola_x = LARGURA / 2;
-            bola_y = ALTURA / 2;
+            bola_y = (TOPO + ALTURA) / 2;
 
             dx = -1;
         }
 
-        // Desenhar as paredes horizontais
+        // Placar na parte superior da matriz
         xyhline(0, 0, LARGURA, "-");
+
+        xyprintch(1, 0, '|');
+        xyprintch(1, LARGURA, '|');
+
+        xyprint(1, 3, "JOGADOR 1:");
+        xyprintint(1, 14, "%d", pontos1);
+
+        xyprint(1, 29, "X");
+
+        xyprint(1, 40, "JOGADOR 2:");
+        xyprintint(1, 51, "%d", pontos2);
+
+        // Desenhar as paredes horizontais
+        xyhline(TOPO, 0, LARGURA, "-");
         xyhline(ALTURA, 0, LARGURA, "-");
 
         // Desenhar as paredes verticais
-        xyvline(0, 1, ALTURA - 1, "|");
-        xyvline(LARGURA, 1, ALTURA - 1, "|");
+        xyvline(0, TOPO + 1, ALTURA - 1, "|");
+
+        xyvline(LARGURA, TOPO + 1,
+                ALTURA - 1, "|");
 
         // Desenhar a linha central
-        xyvline(LARGURA / 2, 1, ALTURA - 1, ":");
+        xyvline(LARGURA / 2, TOPO + 1,
+                ALTURA - 1, ":");
 
         // Desenhar as raquetes
         for (i = 0; i < RAQUETE; i++) {
@@ -121,13 +141,6 @@ void jogar(void) {
 
         // Desenhar a bola
         xyprintch(bola_y, bola_x, 'O');
-
-        // Exibir o placar
-        xyprint(21, 2, "Jogador 1:");
-        xyprintint(21, 13, "%d", pontos1);
-
-        xyprint(21, 30, "Jogador 2:");
-        xyprintint(21, 41, "%d", pontos2);
 
         // Exibir os controles
         xyprint(22, 2,
