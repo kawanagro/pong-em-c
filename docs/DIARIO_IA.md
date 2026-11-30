@@ -5,7 +5,7 @@
 - **Projeto:** Pong em C
 - **Linguagem:** C
 - **Bibliotecas:** bibtela4 e ncurses
-- **Integrantes:** [Preencher nomes completos]
+- **Integrantes:** Kawan Bezerra e Carlos Vinicius
 - **Ferramenta de IA:** ChatGPT — OpenAI
 - **Repositório:** https://github.com/kawanagro/pong-em-c
 

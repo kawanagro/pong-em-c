@@ -1,7 +1,7 @@
 # Integrantes do projeto
 
 - Kawan Bezerra
-- Carlos Vinicius]
+- Carlos Vinicius
 
 Professor: Eleudson
 

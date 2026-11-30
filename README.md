@@ -108,7 +108,7 @@ pelo professor e adaptada pela equipe.
 ## Integrantes
 
 - Kawan Bezerra
-- Carlos Vinicius]
+- Carlos Vinicius
 
 ## Versao do projeto
 
