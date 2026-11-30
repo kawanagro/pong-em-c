@@ -119,3 +119,24 @@ There is NO WARRANTY, to the extent permitted by law.
 git version 2.53.0
 libncurses-dev:amd64	6.6+20251231-1
 ```
+
+## Compilação da versão 2.0
+
+O Makefile inclui automaticamente os módulos
+de física e comportamento do adversário.
+
+Para compilar e testar:
+
+    make clean
+    make
+    make test
+
+Para executar:
+
+    ./pong
+
+Caso o terminal seja pequeno, abra uma
+janela independente do Ubuntu e maximize.
+
+O ambiente deve utilizar uma configuração
+de caracteres compatível com UTF-8.

@@ -1,20 +1,61 @@
 # Modo Ultra Hard
 
-O adversario calcula a posicao futura da bola
-simulando seu deslocamento pela arena.
+## Objetivo
 
-A simulacao considera os rebotes nas paredes
-superior e inferior ate a bola chegar ao lado
-direito do campo.
+Implementar um adversário automático capaz
+de antecipar a posição futura da bola.
 
-A raquete utiliza essa posicao como alvo.
+## Funcionamento
 
-O algoritmo utiliza estruturas condicionais,
-repeticoes, funcoes e coordenadas inteiras.
+A função prever_trajetoria recebe uma cópia
+da estrutura Bola e simula seu deslocamento.
 
-Nao utiliza redes neurais nem servicos externos.
+Durante a simulação, são consideradas
+as colisões com as paredes horizontais.
 
-A velocidade da partida aumenta conforme a
-quantidade de rebotes consecutivos.
+A simulação termina quando a bola alcança
+a região da raquete direita.
 
-O intervalo minimo entre quadros e de 22 ms.
+A coordenada vertical resultante é utilizada
+como alvo pelo computador.
+
+## Exemplo
+
+Considere uma bola com:
+
+    x = 50
+    y = 10
+    dx = 1
+    dy = 1
+
+A região de colisão da raquete direita
+está na coluna 57.
+
+Após sete deslocamentos, a coordenada
+vertical prevista será 17.
+
+O computador procura posicionar sua
+raquete nessa região.
+
+## Diferença entre os modos
+
+Nos modos Fácil, Normal e Difícil,
+o computador acompanha a posição atual
+da bola em frequências diferentes.
+
+No Ultra Hard, o computador utiliza
+a posição futura prevista e pode
+movimentar-se a cada quadro.
+
+## Limitações
+
+O algoritmo não utiliza aprendizado
+de máquina e não aprende com o jogador.
+
+O adversário segue regras determinísticas.
+
+A previsão considera o estado atual
+da bola e os rebotes nas paredes.
+
+A dificuldade elevada pode tornar
+o adversário muito difícil de vencer.

@@ -83,3 +83,68 @@ As variaveis locais da partida sao inicializadas novamente.
 
 Cores, computador, multiplayer local, menu,
 instrucoes e tela de vitoria.
+
+## Questões sobre a versão 2.0
+
+### O que é modularização?
+
+É a divisão do programa em partes com
+responsabilidades específicas.
+
+### Por que separar a física da interface?
+
+Para permitir testar as regras do jogo
+sem precisar abrir uma janela ncurses.
+
+### O que é uma struct?
+
+Um tipo de dado que reúne diferentes
+informações relacionadas.
+
+### Por que utilizar a estrutura Bola?
+
+Para reunir posição e direção em uma
+única variável.
+
+### Como funciona o Ultra Hard?
+
+Simula a trajetória futura da bola,
+considerando os rebotes nas paredes.
+
+### Por que a função recebe uma cópia da bola?
+
+Para calcular a previsão sem modificar
+o estado real da partida.
+
+### Como funciona a aceleração?
+
+O intervalo entre quadros diminui
+3 ms a cada rebote consecutivo.
+
+### Por que existe um intervalo mínimo?
+
+Para impedir que o jogo fique rápido
+demais ou utilize um intervalo inválido.
+
+### Como são exibidos os blocos sólidos?
+
+A matriz armazena caracteres simples.
+A renderização converte esses caracteres
+em símbolos gráficos.
+
+### Como funciona a pausa?
+
+Enquanto a partida está pausada,
+a atualização física da bola e das
+raquetes fica suspensa.
+
+### O que é assert?
+
+Uma macro utilizada para verificar
+se uma condição esperada é verdadeira
+durante os testes.
+
+### Quantos testes foram implementados?
+
+22 casos: 11 de movimentação e
+11 de física.

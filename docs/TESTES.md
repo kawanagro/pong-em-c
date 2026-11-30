@@ -140,3 +140,46 @@ Reprovados: 0
 
 11 testes de fisica aprovados.
 ```
+
+## Validacao final da versao 2.0
+
+Resultados obtidos no ambiente local:
+
+```text
+gcc -Wall -Wextra -std=c99 tests/test_movimentacao.c -o tests/test_movimentacao -L. -lbibtela -lncursesw
+gcc -Wall -Wextra -std=c99 tests/test_fisica.c src/fisica.c -o tests/test_fisica
+./tests/test_movimentacao
+
+TESTES AUTOMATIZADOS DA BIBTELA
+
+[OK] Movimentacao para cima
+[OK] Movimentacao para baixo
+[OK] Movimentacao para esquerda
+[OK] Movimentacao para direita
+[OK] Respeita limite superior
+[OK] Respeita limite inferior
+[OK] Respeita limite esquerdo
+[OK] Respeita limite direito
+[OK] Movimentos repetidos para cima
+[OK] Movimentos repetidos para baixo
+[OK] Movimentacao independente das raquetes
+
+============================
+Aprovados: 11
+Reprovados: 0
+============================
+./tests/test_fisica
+[OK] Inicializacao da partida
+[OK] Colisao superior
+[OK] Colisao inferior
+[OK] Colisao com raquete esquerda
+[OK] Colisao com raquete direita
+[OK] Pontuacao do jogador 1
+[OK] Pontuacao do jogador 2
+[OK] Previsao de trajetoria direta
+[OK] Previsao considerando rebote
+[OK] Limite de velocidade
+[OK] Aceleracao progressiva
+
+11 testes de fisica aprovados.
+```

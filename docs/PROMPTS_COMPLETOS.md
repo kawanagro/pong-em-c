@@ -1,3 +1,32 @@
+# Consultas realizadas durante o projeto
+
+Integrantes: Kawan Bezerra e Carlos Vinicius.
+
+Durante o desenvolvimento do Pong, surgiram algumas
+dúvidas sobre a biblioteca bibtela, a movimentação
+dos jogadores e as regras do jogo.
+
+Os principais assuntos abordados foram:
+
+- Leitura das teclas pela biblioteca ncurses.
+- Adaptação das funções da bibtela.
+- Uso de ponteiros na movimentação das raquetes.
+- Organização do campo utilizando matrizes.
+- Colisões da bola com as paredes e raquetes.
+- Funcionamento do placar.
+- Utilização de cores e caracteres na interface.
+- Separação das funções em diferentes arquivos.
+- Níveis de dificuldade do computador.
+- Cálculo da trajetória da bola no modo Ultra Hard.
+- Aumento da velocidade durante a partida.
+- Testes de movimentação e colisão.
+
+Esses assuntos fazem parte das consultas e do
+apoio recebido durante as diferentes etapas
+do projeto.
+
+## Registros originais das interações
+
 # Registro de prompts utilizados
 
 ## Interacao de finalizacao
@@ -54,3 +83,17 @@ Integrante: confirmar autoria.
 Prompt original:
 
 Tem que me mandar para eu faer tudo via terminal, sem modificar nada dos arquivos quer ja tenho so acrescentando o que for preciso e editar tudo e commitando, mas queria resolver tudo usando menso commits e que nçao tenha rastro de ia, tipo alterando o código e ir commitando, mas quero o código pronto e vc so me envia, conseguiu entender ou não ?
+
+## Revisão final da documentação
+
+Data: 30/11/2026.
+
+Horário: 13:19:51 (UTC-3).
+
+Modelo: GPT-6.2.
+
+Integrante: confirmar autoria.
+
+Prompt original:
+
+precisamos alterar o diario, explicação do codigo, onde precisa de escrever tudo que alteramos e coloque somente onde usamos ia msm sem ter usado, vc deixe uma coisa natural, pq 100% com ia nao vale deixe igaulk fizemos anytes e o que foi implementado, tudo antes de commitar

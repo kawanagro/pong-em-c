@@ -153,3 +153,33 @@ os testes automatizados.
 A ferramenta auxiliou na elaboracao do codigo,
 na organizacao dos modulos e nos comandos
 de compilacao e versionamento.
+
+## Revisão final da documentação
+
+Data: 30/11/2026.
+
+Horário: 13:19:51 (UTC-3).
+
+Ferramenta: ChatGPT.
+
+Modelo: GPT-6.2.
+
+Integrante responsável: confirmar autoria.
+
+Finalidade: atualizar a documentação conforme
+as alterações realizadas na versão 2.0.
+
+Auxílio recebido:
+
+- Organização do histórico de desenvolvimento.
+- Explicação das estruturas e funções.
+- Descrição do algoritmo Ultra Hard.
+- Revisão do README.
+- Preparação para a avaliação oral.
+- Organização dos resultados dos testes.
+
+Os registros anteriores foram preservados.
+
+A utilização da ferramenta incluiu geração
+e revisão de código, além de orientações
+técnicas e documentação.
