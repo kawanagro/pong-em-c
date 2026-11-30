@@ -1,19 +1,31 @@
 
-# Makefile
+# Makefile do projeto Pong em C
 
-# Linka códigos-objeto (cria executável bibtela)
-default: bibtela.c libbibtela.a
-	gcc -I/usr/include tstbibtela.c -o tstbibtela -L. -l bibtela -l ncursesw
-#	gcc $< -o $@ -L. -l bibtela -l ncursesw
+CC = gcc
+CFLAGS = -Wall -Wextra
+LIBS = -lncursesw
 
-# Compila bibtela.c (cria código-objeto bibtela.o)
+.PHONY: all clean
+
+# Compilar o projeto
+all: pong tstbibtela
+
+# Compilar o Pong
+pong: pong.c bibtela.h libbibtela.a
+	$(CC) $(CFLAGS) pong.c -o pong -L. -lbibtela $(LIBS)
+
+# Compilar o programa de teste
+tstbibtela: tstbibtela.c bibtela.h libbibtela.a
+	$(CC) $(CFLAGS) tstbibtela.c -o tstbibtela -L. -lbibtela $(LIBS)
+
+# Criar a biblioteca estatica
 libbibtela.a: bibtela.o
-	ar rc libbibtela.a bibtela.o
+	ar rcs libbibtela.a bibtela.o
 
-# Compila bibtela.c (cria código-objeto bibtela.o)
+# Compilar a biblioteca
 bibtela.o: bibtela.c bibtela.h
-	gcc -I/usr/include -c bibtela.c -o bibtela.o 
+	$(CC) $(CFLAGS) -c bibtela.c -o bibtela.o
 
-# Remove executável e códigos-objeto
+# Remover arquivos compilados
 clean:
-	rm -f tstbibtela *.o *.a
+	rm -f pong tstbibtela *.o *.a

@@ -1,234 +1,221 @@
 
-#include <ncurses.h>
+#include "bibtela.h"
 
 #define LARGURA 60
 #define ALTURA 20
 #define RAQUETE 4
 #define PONTOS_VITORIA 5
 
-// Funcao responsavel pela partida
-void jogar() {
+// Funcao principal da partida
+void jogar(void) {
+    int raquete1 = 8;
+    int raquete2 = 8;
 
-    // Posicao inicial das raquetes
-    int jogador1 = (ALTURA - RAQUETE) / 2;
-    int jogador2 = (ALTURA - RAQUETE) / 2;
-    int tecla;
-
-    // Pontuacao dos jogadores
     int pontos1 = 0;
     int pontos2 = 0;
 
-    // Posicao inicial da bola
-    int bolaX = LARGURA / 2;
-    int bolaY = ALTURA / 2;
+    int bola_x = LARGURA / 2;
+    int bola_y = ALTURA / 2;
 
-    // Direcao da bola
     int dx = 1;
     int dy = 1;
 
-    nodelay(stdscr, TRUE);
+    int tecla;
+    int i;
 
-    // Loop principal da partida
+    ativar_interatividade();
+
     while (pontos1 < PONTOS_VITORIA &&
            pontos2 < PONTOS_VITORIA) {
 
-        erase();
+        clear_screen();
 
-        tecla = getch();
+        // Captura do teclado
+        tecla = ler_tecla();
 
-        // Voltar ao menu
-        if (tecla == 'q')
+        if (tecla == 'q' || tecla == 'Q') {
             break;
+        }
 
-        // Movimentar jogador 1
-        if (tecla == 'w' && jogador1 > 1)
-            jogador1--;
+        // Movimentacao da primeira raquete
+        if (tecla == 'w' || tecla == 'W') {
+            mover_cima(&raquete1, 1);
+        }
 
-        if (tecla == 's' && jogador1 < ALTURA - RAQUETE)
-            jogador1++;
+        if (tecla == 's' || tecla == 'S') {
+            mover_baixo(&raquete1, ALTURA - RAQUETE);
+        }
 
-        // Movimentar jogador 2
-        if (tecla == KEY_UP && jogador2 > 1)
-            jogador2--;
+        // Movimentacao da segunda raquete
+        if (tecla == KEY_UP) {
+            mover_cima(&raquete2, 1);
+        }
 
-        if (tecla == KEY_DOWN && jogador2 < ALTURA - RAQUETE)
-            jogador2++;
+        if (tecla == KEY_DOWN) {
+            mover_baixo(&raquete2, ALTURA - RAQUETE);
+        }
 
-        // Movimentar a bola
-        bolaX += dx;
-        bolaY += dy;
+        // Movimentacao da bola
+        bola_x += dx;
+        bola_y += dy;
 
-        // Colisao com as paredes
-        if (bolaY <= 1 || bolaY >= ALTURA - 1) {
+        // Colisao com as paredes horizontais
+        if (bola_y <= 1 || bola_y >= ALTURA - 1) {
             dy = -dy;
         }
 
         // Colisao com a raquete esquerda
-        if (bolaX == 3 && dx < 0 &&
-            bolaY >= jogador1 &&
-            bolaY < jogador1 + RAQUETE) {
+        if (bola_x == 3 && dx < 0 &&
+            bola_y >= raquete1 &&
+            bola_y < raquete1 + RAQUETE) {
 
             dx = -dx;
         }
 
         // Colisao com a raquete direita
-        if (bolaX == LARGURA - 3 && dx > 0 &&
-            bolaY >= jogador2 &&
-            bolaY < jogador2 + RAQUETE) {
+        if (bola_x == LARGURA - 3 && dx > 0 &&
+            bola_y >= raquete2 &&
+            bola_y < raquete2 + RAQUETE) {
 
             dx = -dx;
         }
 
-        // Ponto para o jogador 2
-        if (bolaX <= 0) {
+        // Pontuacao do jogador 2
+        if (bola_x <= 0) {
             pontos2++;
 
-            bolaX = LARGURA / 2;
-            bolaY = ALTURA / 2;
+            bola_x = LARGURA / 2;
+            bola_y = ALTURA / 2;
+
             dx = 1;
         }
 
-        // Ponto para o jogador 1
-        else if (bolaX >= LARGURA) {
+        // Pontuacao do jogador 1
+        if (bola_x >= LARGURA) {
             pontos1++;
 
-            bolaX = LARGURA / 2;
-            bolaY = ALTURA / 2;
+            bola_x = LARGURA / 2;
+            bola_y = ALTURA / 2;
+
             dx = -1;
         }
 
-        // Desenhar bordas horizontais
-        for (int x = 0; x <= LARGURA; x++) {
-            mvaddch(0, x, '-');
-            mvaddch(ALTURA, x, '-');
-        }
+        // Desenhar as paredes horizontais
+        xyhline(0, 0, LARGURA, "-");
+        xyhline(ALTURA, 0, LARGURA, "-");
 
-        // Desenhar bordas verticais
-        for (int y = 1; y < ALTURA; y++) {
-            mvaddch(y, 0, '|');
-            mvaddch(y, LARGURA, '|');
-        }
+        // Desenhar as paredes verticais
+        xyvline(0, 1, ALTURA - 1, "|");
+        xyvline(LARGURA, 1, ALTURA - 1, "|");
 
-        // Desenhar linha central
-        for (int y = 1; y < ALTURA; y++) {
-            mvaddch(y, LARGURA / 2, ':');
-        }
+        // Desenhar a linha central
+        xyvline(LARGURA / 2, 1, ALTURA - 1, ":");
 
         // Desenhar as raquetes
-        for (int i = 0; i < RAQUETE; i++) {
-            mvaddch(jogador1 + i, 2, ACS_CKBOARD);
-            mvaddch(jogador2 + i, LARGURA - 2, ACS_CKBOARD);
+        for (i = 0; i < RAQUETE; i++) {
+            xyprintch(raquete1 + i, 2, '#');
+
+            xyprintch(raquete2 + i,
+                      LARGURA - 2, '#');
         }
 
         // Desenhar a bola
-        mvaddch(bolaY, bolaX, 'O');
+        xyprintch(bola_y, bola_x, 'O');
 
-        // Exibir placar
-        mvprintw(ALTURA + 1, 0,
-                 "Jogador 1: %d | Jogador 2: %d",
-                 pontos1, pontos2);
+        // Exibir o placar
+        xyprint(21, 2, "Jogador 1:");
+        xyprintint(21, 13, "%d", pontos1);
 
-        // Exibir controles
-        mvprintw(ALTURA + 2, 0,
-                 "W/S | Setas | Q para voltar ao menu");
+        xyprint(21, 30, "Jogador 2:");
+        xyprintint(21, 41, "%d", pontos2);
 
-        refresh();
+        // Exibir os controles
+        xyprint(22, 2,
+                "W/S: J1 | Setas: J2 | Q: Sair");
 
-        napms(80);
+        atualizar_tela();
+
+        aguardar(80);
     }
 
-    nodelay(stdscr, FALSE);
+    desativar_interatividade();
 
-    // Verificar se existe um vencedor
-    if (pontos1 >= PONTOS_VITORIA ||
-        pontos2 >= PONTOS_VITORIA) {
+    // Exibir o vencedor
+    if (pontos1 == PONTOS_VITORIA ||
+        pontos2 == PONTOS_VITORIA) {
 
-        erase();
+        clear_screen();
 
-        mvprintw(5, 20, "FIM DE JOGO!");
-
-        if (pontos1 >= PONTOS_VITORIA) {
-            mvprintw(8, 20, "Jogador 1 venceu!");
+        if (pontos1 == PONTOS_VITORIA) {
+            xyprint(5, 18, "JOGADOR 1 VENCEU!");
         } else {
-            mvprintw(8, 20, "Jogador 2 venceu!");
+            xyprint(5, 18, "JOGADOR 2 VENCEU!");
         }
 
-        mvprintw(10, 20, "Placar: %d x %d",
-                 pontos1, pontos2);
+        xyprint(8, 18, "Placar final:");
 
-        mvprintw(13, 5,
-                 "Pressione qualquer tecla para voltar ao menu.");
+        xyprintint(10, 23, "%d", pontos1);
+        xyprint(10, 25, "X");
+        xyprintint(10, 27, "%d", pontos2);
 
+        xyprint(13, 10,
+                "Pressione uma tecla para continuar.");
+
+        atualizar_tela();
         flushinp();
-        refresh();
-        getch();
+        ler_tecla();
     }
 }
 
-// Funcao responsavel pelas instrucoes
-void instrucoes() {
+// Tela de instrucoes
+void instrucoes(void) {
+    clear_screen();
 
-    erase();
+    xyprint(2, 20, "INSTRUCOES");
 
-    mvprintw(3, 20, "INSTRUCOES");
+    xyprint(5, 5, "Jogador 1:");
+    xyprint(6, 5, "W - Subir");
+    xyprint(7, 5, "S - Descer");
 
-    mvprintw(6, 5, "Jogador 1:");
-    mvprintw(7, 5, "W - Subir");
-    mvprintw(8, 5, "S - Descer");
+    xyprint(9, 5, "Jogador 2:");
+    xyprint(10, 5, "Seta para cima - Subir");
+    xyprint(11, 5, "Seta para baixo - Descer");
 
-    mvprintw(10, 5, "Jogador 2:");
-    mvprintw(11, 5, "Seta para cima - Subir");
-    mvprintw(12, 5, "Seta para baixo - Descer");
+    xyprint(13, 5, "Q - Voltar ao menu");
 
-    mvprintw(14, 5, "Vence quem atingir %d pontos.",
-             PONTOS_VITORIA);
+    xyprint(15, 5, "Vence quem fizer 5 pontos.");
 
-    mvprintw(15, 5, "Q - Voltar ao menu durante a partida");
+    xyprint(18, 5,
+            "Pressione uma tecla para voltar.");
 
-    mvprintw(18, 5,
-             "Pressione qualquer tecla para voltar.");
-
-    refresh();
-    getch();
+    atualizar_tela();
+    ler_tecla();
 }
 
-// Funcao principal
-int main() {
-
+// Menu principal
+int main(void) {
     int opcao;
 
-    // Configurar o terminal
-    initscr();
-    noecho();
-    cbreak();
-    curs_set(0);
-    keypad(stdscr, TRUE);
+    setlocale(LC_ALL, "");
 
-    // Loop do menu principal
+    init_screen(24, 65);
+
     while (1) {
+        clear_screen();
 
-        nodelay(stdscr, FALSE);
+        xyprint(2, 23, "PONG EM C");
 
-        erase();
+        xyprint(6, 20, "1 - Novo jogo");
+        xyprint(8, 20, "2 - Instrucoes");
+        xyprint(10, 20, "3 - Sair");
 
-        // Titulo do jogo
-        mvprintw(3, 25, "P O N G");
-        mvprintw(5, 17, "Jogo desenvolvido em C");
+        xyprint(13, 20, "Escolha uma opcao:");
 
-        // Opcoes do menu
-        mvprintw(8, 20, "1 - Jogar");
-        mvprintw(10, 20, "2 - Instrucoes");
-        mvprintw(12, 20, "3 - Sair");
+        atualizar_tela();
 
-        mvprintw(15, 20, "Escolha uma opcao:");
+        opcao = ler_tecla();
 
-        refresh();
-
-        opcao = getch();
-
-        // Verificar opcao escolhida
         switch (opcao) {
-
             case '1':
                 jogar();
                 break;
@@ -238,10 +225,8 @@ int main() {
                 break;
 
             case '3':
-                endwin();
+                end_screen();
                 return 0;
         }
     }
-
-    return 0;
 }
