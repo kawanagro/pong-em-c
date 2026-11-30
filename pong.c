@@ -12,6 +12,10 @@ int main() {
     int jogador2 = (ALTURA - RAQUETE) / 2;
     int tecla;
 
+    // Pontuacao dos jogadores
+    int pontos1 = 0;
+    int pontos2 = 0;
+
     // Posicao inicial da bola
     int bolaX = LARGURA / 2;
     int bolaY = ALTURA / 2;
@@ -79,11 +83,22 @@ int main() {
             dx = -dx;
         }
 
-        // Reiniciar a bola ao sair pelas laterais
-        if (bolaX <= 0 || bolaX >= LARGURA) {
+        // Ponto para o jogador 2
+        if (bolaX <= 0) {
+            pontos2++;
+
             bolaX = LARGURA / 2;
             bolaY = ALTURA / 2;
-            dx = -dx;
+            dx = 1;
+        }
+
+        // Ponto para o jogador 1
+        else if (bolaX >= LARGURA) {
+            pontos1++;
+
+            bolaX = LARGURA / 2;
+            bolaY = ALTURA / 2;
+            dx = -1;
         }
 
         // Desenhar bordas horizontais
@@ -111,6 +126,11 @@ int main() {
 
         // Desenhar a bola
         mvaddch(bolaY, bolaX, 'O');
+
+        // Exibir placar
+        mvprintw(ALTURA + 1, 0,
+                 "Jogador 1: %d | Jogador 2: %d",
+                 pontos1, pontos2);
 
         // Exibir controles
         mvprintw(ALTURA + 2, 0,
