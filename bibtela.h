@@ -45,4 +45,16 @@ void mover_baixo(int *x, int limite);
 void mover_esquerda(int *y, int limite);
 void mover_direita(int *y, int limite);
 
+// Identificadores das cores
+#define COR_JOGADOR1 1
+#define COR_JOGADOR2 2
+#define COR_BOLA 3
+#define COR_PLACAR 4
+#define COR_BORDA 5
+
+// Funcoes de coloracao
+void iniciar_cores(void);
+void ativar_cor(int cor);
+void desativar_cor(int cor);
+
 #endif

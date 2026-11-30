@@ -311,3 +311,34 @@ void mover_direita(int *y, int limite) {
         (*y)++;
     }
 }
+
+/*
+ * Funcoes de coloracao adicionadas pela equipe
+ */
+
+// Configurar as cores do jogo
+void iniciar_cores(void) {
+    if (has_colors()) {
+        start_color();
+
+        init_pair(COR_JOGADOR1, COLOR_CYAN, COLOR_BLACK);
+        init_pair(COR_JOGADOR2, COLOR_RED, COLOR_BLACK);
+        init_pair(COR_BOLA, COLOR_YELLOW, COLOR_BLACK);
+        init_pair(COR_PLACAR, COLOR_GREEN, COLOR_BLACK);
+        init_pair(COR_BORDA, COLOR_WHITE, COLOR_BLACK);
+    }
+}
+
+// Ativar uma cor
+void ativar_cor(int cor) {
+    if (has_colors()) {
+        wattron(my_screen, COLOR_PAIR(cor));
+    }
+}
+
+// Desativar uma cor
+void desativar_cor(int cor) {
+    if (has_colors()) {
+        wattroff(my_screen, COLOR_PAIR(cor));
+    }
+}
