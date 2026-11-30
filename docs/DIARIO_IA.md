@@ -1,142 +1,155 @@
-# Diário de Utilização de Inteligência Artificial
+# DIÁRIO DE DESENVOLVIMENTO E UTILIZAÇÃO DE INTELIGÊNCIA ARTIFICIAL
 
 ## 1. Identificação do projeto
 
-- **Projeto:** Pong em C
-- **Linguagem:** C
-- **Bibliotecas:** bibtela4 e ncurses
-- **Integrantes:** Kawan Bezerra e Carlos Vinicius
-- **Ferramenta de IA:** ChatGPT — OpenAI
-- **Repositório:** https://github.com/kawanagro/pong-em-c
+# - SProjeto: Desenvolvimento do jogo Pong em linguagem C
 
-## 2. Objetivo da utilização de IA
+# - Professor: Eleudson
 
-A inteligência artificial foi utilizada como ferramenta de apoio ao desenvolvimento, auxiliando na elaboração de códigos, configuração do ambiente, identificação de erros, organização das funcionalidades e documentação do projeto.
+# - Integrantes:
+- Kawan Bezerra
+- Carlos Vinicius
 
-## 3. Registro das etapas de desenvolvimento
+**Repositório:** https://github.com/kawanagro/pong-em-c
 
-| Commit | Finalidade da interação |
+## 2. Objetivo do projeto
+
+Desenvolver uma versão interativa do jogo Pong utilizando programação estruturada, matrizes bidimensionais e interfaces em modo texto, por meio da adaptação da biblioteca bibtela4 e da utilização da biblioteca ncurses.
+
+## 3. Metodologia de desenvolvimento
+
+O desenvolvimento foi organizado em etapas incrementais, utilizando o Git e o GitHub para registrar a evolução do projeto.
+
+A equipe utilizou o ambiente Ubuntu por meio do WSL, o compilador GCC, o terminal, o Visual Studio Code e a ferramenta Make.
+
+A inteligência artificial foi utilizada como recurso auxiliar para esclarecimento de dúvidas, geração e revisão de trechos de código, resolução de erros, organização da documentação e orientação sobre conceitos ainda não dominados pela equipe.
+
+## 4. Etapas do desenvolvimento
+
+| Etapa | Atividade |
 |---|---|
-| 01 a 13 | Desenvolvimento inicial do Pong, configuração, movimentação, colisões, pontuação, menu e documentação. |
-| 14 | Incorporação da biblioteca bibtela4 original. |
-| 15 | Implementação das funções de interatividade. |
-| 16 | Implementação das funções de movimentação. |
-| 17 | Integração do Pong com a biblioteca bibtela. |
-| 18 | Posicionamento do placar no topo da matriz. |
-| 19 | Implementação do sistema de cores. |
-| 20 | Implementação do modo contra o computador. |
-| 21 | Otimização da renderização e organização do código. |
-| 22 | Elaboração do diário de utilização de IA. |
+| 01 | Configuração do ambiente de desenvolvimento
+| 02 | Criação do repositório GitHub
+| 03 | Configuração da biblioteca ncurses
+| 04 | Construção do campo do Pong
+| 05 | Implementação das raquetes
+| 06 | Movimentação dos jogadores
+| 07 | Implementação da bola
+| 08 | Movimentação automática da bola
+| 09 | Colisões com as paredes
+| 10 | Colisões com as raquetes
+| 11 | Sistema de pontuação
+| 12 | Condição de vitória
+| 13 | Menu inicial
+| 14 | Incorporação da biblioteca bibtela4
+| 15 | Adaptação das funções de interatividade
+| 16 | Adaptação das funções de movimentação
+| 17 | Integração do Pong com a bibtela
+| 18 | Posicionamento superior do placar
+| 19 | Implementação das cores
+| 20 | Modo contra o computador
+| 21 | Otimização da renderização
+| 22 | Organização do diário de IA
+| 23 | Documentação do ambiente
+| 24 | Organização da documentação geral
+| 25 | Correção da inicialização da biblioteca
+| 26 | Implementação da matriz bidimensional
+| 27 | Implementação dos testes automatizados
+| 28 | Organização da versão de testes e entrega
 
-## 4. Registro individual das interações
+## 5. Utilização de inteligência artificial
 
-Horários registrados no fuso de Brasília (UTC-3).
+**Ferramenta:** ChatGPT
 
-| Data | Horário | Prompt original | Finalidade |
-|---|---|---|---|
-| 29/11/2026 | 21:39:42 | 18 | Posicionar o placar no topo. |
-| 29/11/2026 | 21:40:45 | 19 | Adicionar cores. |
-| 29/11/2026 | 21:42:28 | 20 | Implementar o modo contra o computador. |
-| 29/11/2026 | 21:44:07 | 21 | Otimizar a renderização e orientar os testes. |
-| 29/11/2026 | 21:47:48 | Reorganize : [Código completo do bibtela.c] | Reorganizar e corrigir a biblioteca. |
-| 29/11/2026 | 21:50:28 | [Código completo do pong.c] | Atualizar e reorganizar o código do jogo. |
-| 29/11/2026 | 21:52:04 | Próximo Commit | Elaborar o diário de utilização de IA. |
+**Modelo utilizado nas interações recentes:** GPT-6.2
 
-### Identificação das interações acima
+A utilização da ferramenta ocorreu principalmente nas seguintes atividades:
 
-- **Ferramenta:** ChatGPT.
-- **Modelo e versão:** GPT-6.2 nas interações desta sessão.
-- **Integrante responsável:** [Confirmar nome do integrante].
+- Esclarecimento de dúvidas sobre programação em C.
+- Compreensão das funções da biblioteca ncurses.
+- Adaptação da biblioteca bibtela4.
+- Orientação sobre matrizes bidimensionais.
+- Geração, reorganização e revisão de código.
+- Resolução de erros de compilação.
+- Orientação sobre Git e GitHub.
+- Elaboração de testes automatizados.
+- Organização da documentação técnica.
 
-Os registros anteriores e os prompts contendo códigos completos deverão ser complementados com o conteúdo original do histórico das conversas.
+Os registros individuais das interações devem ser consultados no arquivo PROMPTS_COMPLETOS.md.
 
-## 5. Principais contribuições da inteligência artificial
+## 6. Dificuldades encontradas
 
-### Configuração do ambiente
+Durante o desenvolvimento, foram identificadas dificuldades relacionadas à configuração das dependências, utilização da biblioteca ncurses, tratamento das entradas do teclado, dimensões do terminal, organização da renderização e atualização do repositório.
 
-- Orientação sobre Ubuntu e WSL.
-- Configuração do Visual Studio Code.
-- Instalação da biblioteca ncurses.
-- Utilização do GCC e Makefile.
-- Configuração do Git e GitHub.
+Essas dificuldades foram abordadas mediante orientações técnicas, alterações no código e novas execuções do programa.
 
-### Adaptação da biblioteca bibtela
+## 7. Testes realizados
 
-- Captura de teclas em tempo real.
-- Movimentação com limites.
-- Controle do intervalo de atualização.
-- Implementação de cores.
-- Controle de atualização da tela por buffer.
+Foram implementados 11 testes automatizados para verificar as funções de movimentação da biblioteca bibtela.
 
-### Desenvolvimento do Pong
+**Resultados registrados:**
 
-- Movimentação das raquetes.
-- Movimentação da bola.
-- Colisões com paredes e raquetes.
-- Sistema de pontuação.
-- Placar superior.
+- Total de testes: 11.
+- Testes aprovados: 11.
+- Testes reprovados: 0.
+- Aproveitamento dos testes automatizados: 100%.
+
+Os testes verificaram a movimentação nas quatro direções, os limites das coordenadas, movimentos repetidos e a independência das raquetes.
+
+A validação interativa completa deve ser registrada separadamente no relatório de testes.
+
+## 8. Inovações implementadas
+
+Além dos requisitos fundamentais, foram incorporados recursos adicionais:
+
+- Interface colorida.
 - Menu interativo.
-- Modo de dois jogadores.
-- Modo contra o computador.
+- Modo individual contra o computador.
+- Modo multiplayer local.
+- Tela de instruções.
 - Tela de vitória.
+- Renderização com buffer.
+- Testes automatizados.
+- Organização de versões do projeto.
 
-## 6. Validação das respostas da IA
+## 9. Conhecimentos abordados
 
-Os códigos sugeridos pela inteligência artificial devem ser analisados, compilados e testados pelos integrantes da equipe.
+O projeto envolveu a aplicação dos seguintes conteúdos:
 
-A equipe deverá verificar o funcionamento das funcionalidades e compreender os algoritmos utilizados para a apresentação oral.
+- Programação estruturada.
+- Matrizes bidimensionais.
+- Funções e procedimentos.
+- Ponteiros.
+- Estruturas condicionais.
+- Estruturas de repetição.
+- Bibliotecas em linguagem C.
+- Interfaces TUI.
+- Tratamento de entradas do teclado.
+- Compilação e automação com Makefile.
+- Controle de versão com Git.
 
-## 7. Considerações finais
+## 10. Considerações finais
 
-A inteligência artificial foi utilizada como recurso auxiliar de programação, documentação e aprendizagem.
+O projeto resultou na implementação de uma versão interativa do Pong, utilizando uma biblioteca adaptada e recursos adicionais de jogabilidade.
 
-A responsabilidade pela revisão, validação, compreensão e entrega do projeto permanece com os integrantes da equipe.
+A inteligência artificial foi empregada como ferramenta de apoio técnico durante o desenvolvimento. Sua utilização não substitui a necessidade de os integrantes compreenderem o funcionamento do programa, verificarem os resultados e demonstrarem individualmente os conhecimentos adquiridos.
 
-## 8. Anexos
+## Evolucao para Pong 2.0
 
-O histórico completo dos prompts utilizados deverá acompanhar este diário, incluindo as solicitações de correção, mensagens contendo códigos e demais interações realizadas durante o desenvolvimento.
-## Finalizacao automatizada
+Data: 30/11/2026
 
-Identificador: REGISTRO-FINAL-20261129-223113
+Horario: 13:06:55 (UTC-3)
 
-Data: 29/11/2026
+Ferramenta: ChatGPT
 
-Horario: 22:31:13 (UTC-3)
+Modelo: GPT-6.2
 
-Modelo: ChatGPT GPT-6.2
+Integrante responsavel: confirmar autoria.
 
-Integrante: Kawan Bezerra (confirmar autoria)
+Objetivo: aprimorar a interface, modularizar
+a fisica, implementar dificuldades e ampliar
+os testes automatizados.
 
-Prompt original:
-
-> Faça tudo que tem que ser feito em um unico código.
-
-Objetivo: automatizar a organizacao, documentacao,
-compilacao, testes, versionamento e compactacao.
-
-Resultado: fornecimento de um script Bash.
-
-
-## Implementacao dos testes automatizados
-
-Identificador: REGISTRO-20261129-223804
-
-Data: 29/11/2026
-
-Horario: 22:38:04 (UTC-3)
-
-Modelo: ChatGPT GPT-6.2
-
-Integrante: Kawan Bezerra
-
-Prompt original:
-
-> Agora crie código para colocar o que falta, exemplo : Versão de teste
-
-Objetivo: implementar testes automatizados,
-organizar a versao de testes e finalizar
-a documentacao pendente.
-
-Resultado: fornecimento de codigo C para testes,
-Makefile atualizado, relatorio de testes e
-script de versionamento.
+A ferramenta auxiliou na elaboracao do codigo,
+na organizacao dos modulos e nos comandos
+de compilacao e versionamento.

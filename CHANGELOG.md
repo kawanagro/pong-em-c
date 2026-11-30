@@ -33,3 +33,14 @@
 - Testes interativos completos.
 - Conferencia do roteiro original.
 - Conferencia integral do diario de IA.
+
+## 2.0.0-rc1
+
+- Interface visual reformulada.
+- Modo Ultra Hard.
+- Quatro dificuldades.
+- Previsao matematica de trajetoria.
+- Fisica modular.
+- Aceleracao progressiva.
+- Pausa e contagem regressiva.
+- Novos testes de colisoes e pontuacao.

@@ -134,3 +134,31 @@ Executar:
 - [Versao atual](VERSION)
 - [Testes automatizados](tests/README.md)
 - [Relatorio de testes](docs/TESTES.md)
+
+## Pong 2.0 - Ultra Hard Edition
+
+A nova versao apresenta:
+
+- Raquetes solidas e bola circular.
+- Quatro niveis de dificuldade.
+- Adversario com previsao de trajetoria.
+- Direcao da bola conforme o impacto.
+- Aceleracao progressiva.
+- Contagem regressiva.
+- Sistema de pausa.
+- Estatisticas de rebotes durante a partida.
+- Separacao entre fisica e interface.
+- 22 casos de testes automatizados.
+
+### Modulos
+
+- src/fisica.c: movimentacao, colisoes e pontuacao.
+- src/adversario.c: comportamento do computador.
+- pong.c: interface, menus e controle da partida.
+- bibtela.c: biblioteca de interface adaptada.
+
+### Executar
+
+    make
+    make test
+    ./pong

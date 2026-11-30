@@ -70,3 +70,30 @@ Os itens abaixo precisam ser confirmados manualmente.
     make run
     make debug
     make clean
+
+## Testes da versao 2.0
+
+Resultado da execucao automatizada:
+```text
+gcc -Wall -Wextra -std=c99 tests/test_movimentacao.c -o tests/test_movimentacao -L. -lbibtela -lncursesw
+./tests/test_movimentacao
+
+TESTES AUTOMATIZADOS DA BIBTELA
+
+[OK] Movimentacao para cima
+[OK] Movimentacao para baixo
+[OK] Movimentacao para esquerda
+[OK] Movimentacao para direita
+[OK] Respeita limite superior
+[OK] Respeita limite inferior
+[OK] Respeita limite esquerdo
+[OK] Respeita limite direito
+[OK] Movimentos repetidos para cima
+[OK] Movimentos repetidos para baixo
+[OK] Movimentacao independente das raquetes
+
+============================
+Aprovados: 11
+Reprovados: 0
+============================
+```
