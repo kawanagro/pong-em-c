@@ -32,4 +32,12 @@ void xyscanfint(int x, int y, const char* mask, int* number);
 void xyscanfloat(int x, int y, const char* mask, float* number);
 char xygetch(int x, int y);
 
+// Funcoes de interatividade adicionadas pela equipe
+void ativar_interatividade(void);
+void desativar_interatividade(void);
+int ler_tecla(void);
+void atualizar_tela(void);
+void aguardar(int ms);
+
+
 #endif

@@ -240,4 +240,42 @@ void xywindow(int x1, int y1, int x2, int y2, int border) {
     xyvline(y2, x1+1, x2-1, b[z+5]);
 
     wrefresh(my_screen);
+
+}
+
+
+/*
+ * Funcoes de interatividade adicionadas pela equipe
+ */
+
+// Ativar interatividade em tempo real
+void ativar_interatividade(void) {
+    noecho();
+    cbreak();
+    curs_set(0);
+    keypad(my_screen, TRUE);
+    nodelay(my_screen, TRUE);
+}
+
+// Desativar interatividade em tempo real
+void desativar_interatividade(void) {
+    nodelay(my_screen, FALSE);
+    keypad(my_screen, FALSE);
+    echo();
+    curs_set(1);
+}
+
+// Capturar tecla pressionada
+int ler_tecla(void) {
+    return wgetch(my_screen);
+}
+
+// Atualizar a tela
+void atualizar_tela(void) {
+    wrefresh(my_screen);
+}
+
+// Controlar o intervalo de atualizacao
+void aguardar(int ms) {
+    napms(ms);
 }
