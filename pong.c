@@ -7,8 +7,19 @@
 #define PONTOS_VITORIA 5
 #define TOPO 2
 
+// Movimentacao automatica do computador
+void mover_computador(int *raquete, int bola_y) {
+    int centro = *raquete + RAQUETE / 2;
+
+    if (bola_y < centro) {
+        mover_cima(raquete, TOPO + 1);
+    } else if (bola_y > centro) {
+        mover_baixo(raquete, ALTURA - RAQUETE);
+    }
+}
+
 // Funcao principal da partida
-void jogar(void) {
+void jogar(int modo) {
     int raquete1 = 10;
     int raquete2 = 10;
 
@@ -23,6 +34,7 @@ void jogar(void) {
 
     int tecla;
     int i;
+    int contador = 0;
 
     ativar_interatividade();
 
@@ -31,7 +43,6 @@ void jogar(void) {
 
         clear_screen();
 
-        // Captura do teclado
         tecla = ler_tecla();
 
         if (tecla == 'q' || tecla == 'Q') {
@@ -47,13 +58,26 @@ void jogar(void) {
             mover_baixo(&raquete1, ALTURA - RAQUETE);
         }
 
-        // Movimentacao do jogador 2
-        if (tecla == KEY_UP) {
-            mover_cima(&raquete2, TOPO + 1);
+        // Modo de dois jogadores
+        if (modo == 2) {
+            if (tecla == KEY_UP) {
+                mover_cima(&raquete2, TOPO + 1);
+            }
+
+            if (tecla == KEY_DOWN) {
+                mover_baixo(&raquete2,
+                            ALTURA - RAQUETE);
+            }
         }
 
-        if (tecla == KEY_DOWN) {
-            mover_baixo(&raquete2, ALTURA - RAQUETE);
+        // Modo contra o computador
+        if (modo == 1) {
+            contador++;
+
+            if (contador >= 3) {
+                mover_computador(&raquete2, bola_y);
+                contador = 0;
+            }
         }
 
         // Movimentacao da bola
@@ -80,7 +104,7 @@ void jogar(void) {
             dx = -dx;
         }
 
-        // Pontuacao do jogador 2
+        // Pontuacao do jogador 2 ou computador
         if (bola_x <= 0) {
             pontos2++;
 
@@ -100,7 +124,7 @@ void jogar(void) {
             dx = -1;
         }
 
-        // Desenhar as bordas em branco
+        // Desenhar as bordas
         ativar_cor(COR_BORDA);
 
         xyhline(0, 0, LARGURA, "-");
@@ -121,7 +145,7 @@ void jogar(void) {
 
         desativar_cor(COR_BORDA);
 
-        // Desenhar o placar em verde
+        // Desenhar o placar
         ativar_cor(COR_PLACAR);
 
         xyprint(1, 3, "JOGADOR 1:");
@@ -129,12 +153,17 @@ void jogar(void) {
 
         xyprint(1, 29, "X");
 
-        xyprint(1, 40, "JOGADOR 2:");
+        if (modo == 1) {
+            xyprint(1, 38, "COMPUTADOR:");
+        } else {
+            xyprint(1, 38, "JOGADOR 2:");
+        }
+
         xyprintint(1, 51, "%d", pontos2);
 
         desativar_cor(COR_PLACAR);
 
-        // Desenhar a primeira raquete em ciano
+        // Desenhar a primeira raquete
         ativar_cor(COR_JOGADOR1);
 
         for (i = 0; i < RAQUETE; i++) {
@@ -143,7 +172,7 @@ void jogar(void) {
 
         desativar_cor(COR_JOGADOR1);
 
-        // Desenhar a segunda raquete em vermelho
+        // Desenhar a segunda raquete
         ativar_cor(COR_JOGADOR2);
 
         for (i = 0; i < RAQUETE; i++) {
@@ -153,7 +182,7 @@ void jogar(void) {
 
         desativar_cor(COR_JOGADOR2);
 
-        // Desenhar a bola em amarelo
+        // Desenhar a bola
         ativar_cor(COR_BOLA);
 
         xyprintch(bola_y, bola_x, 'O');
@@ -161,8 +190,13 @@ void jogar(void) {
         desativar_cor(COR_BOLA);
 
         // Exibir os controles
-        xyprint(22, 2,
-                "W/S: J1 | Setas: J2 | Q: Sair");
+        if (modo == 1) {
+            xyprint(22, 2,
+                    "W/S: Jogador | Q: Sair");
+        } else {
+            xyprint(22, 2,
+                    "W/S: J1 | Setas: J2 | Q: Sair");
+        }
 
         atualizar_tela();
 
@@ -186,7 +220,13 @@ void jogar(void) {
         } else {
             ativar_cor(COR_JOGADOR2);
 
-            xyprint(5, 18, "JOGADOR 2 VENCEU!");
+            if (modo == 1) {
+                xyprint(5, 18,
+                        "COMPUTADOR VENCEU!");
+            } else {
+                xyprint(5, 18,
+                        "JOGADOR 2 VENCEU!");
+            }
 
             desativar_cor(COR_JOGADOR2);
         }
@@ -205,6 +245,7 @@ void jogar(void) {
                 "Pressione uma tecla para continuar.");
 
         atualizar_tela();
+
         flushinp();
         ler_tecla();
     }
@@ -218,27 +259,30 @@ void instrucoes(void) {
     xyprint(2, 20, "INSTRUCOES");
     desativar_cor(COR_PLACAR);
 
+    xyprint(4, 5, "MODOS DE JOGO:");
+    xyprint(5, 5, "1 jogador: contra o computador");
+    xyprint(6, 5, "2 jogadores: multiplayer local");
+
     ativar_cor(COR_JOGADOR1);
 
-    xyprint(5, 5, "Jogador 1:");
-    xyprint(6, 5, "W - Subir");
-    xyprint(7, 5, "S - Descer");
+    xyprint(8, 5, "Jogador 1:");
+    xyprint(9, 5, "W - Subir");
+    xyprint(10, 5, "S - Descer");
 
     desativar_cor(COR_JOGADOR1);
 
     ativar_cor(COR_JOGADOR2);
 
-    xyprint(9, 5, "Jogador 2:");
-    xyprint(10, 5, "Seta para cima - Subir");
-    xyprint(11, 5, "Seta para baixo - Descer");
+    xyprint(12, 5, "Jogador 2:");
+    xyprint(13, 5, "Seta para cima - Subir");
+    xyprint(14, 5, "Seta para baixo - Descer");
 
     desativar_cor(COR_JOGADOR2);
 
-    xyprint(13, 5, "Q - Voltar ao menu");
+    xyprint(16, 5, "Q - Voltar ao menu");
+    xyprint(17, 5, "Vence quem fizer 5 pontos.");
 
-    xyprint(15, 5, "Vence quem fizer 5 pontos.");
-
-    xyprint(18, 5,
+    xyprint(20, 5,
             "Pressione uma tecla para voltar.");
 
     atualizar_tela();
@@ -262,11 +306,12 @@ int main(void) {
         xyprint(2, 23, "PONG EM C");
         desativar_cor(COR_PLACAR);
 
-        xyprint(6, 20, "1 - Novo jogo");
-        xyprint(8, 20, "2 - Instrucoes");
-        xyprint(10, 20, "3 - Sair");
+        xyprint(6, 15, "1 - Jogar contra o computador");
+        xyprint(8, 15, "2 - Jogar com dois jogadores");
+        xyprint(10, 15, "3 - Instrucoes");
+        xyprint(12, 15, "4 - Sair");
 
-        xyprint(13, 20, "Escolha uma opcao:");
+        xyprint(15, 15, "Escolha uma opcao:");
 
         atualizar_tela();
 
@@ -274,14 +319,18 @@ int main(void) {
 
         switch (opcao) {
             case '1':
-                jogar();
+                jogar(1);
                 break;
 
             case '2':
-                instrucoes();
+                jogar(2);
                 break;
 
             case '3':
+                instrucoes();
+                break;
+
+            case '4':
                 end_screen();
                 return 0;
         }
