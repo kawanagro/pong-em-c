@@ -39,5 +39,10 @@ int ler_tecla(void);
 void atualizar_tela(void);
 void aguardar(int ms);
 
+// Funcoes de movimentacao adicionadas pela equipe
+void mover_cima(int *x, int limite);
+void mover_baixo(int *x, int limite);
+void mover_esquerda(int *y, int limite);
+void mover_direita(int *y, int limite);
 
 #endif

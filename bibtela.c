@@ -279,3 +279,35 @@ void atualizar_tela(void) {
 void aguardar(int ms) {
     napms(ms);
 }
+
+/*
+ * Funcoes de movimentacao adicionadas pela equipe
+ */
+
+// Movimentar para cima
+void mover_cima(int *x, int limite) {
+    if (*x > limite) {
+        (*x)--;
+    }
+}
+
+// Movimentar para baixo
+void mover_baixo(int *x, int limite) {
+    if (*x < limite) {
+        (*x)++;
+    }
+}
+
+// Movimentar para esquerda
+void mover_esquerda(int *y, int limite) {
+    if (*y > limite) {
+        (*y)--;
+    }
+}
+
+// Movimentar para direita
+void mover_direita(int *y, int limite) {
+    if (*y < limite) {
+        (*y)++;
+    }
+}
