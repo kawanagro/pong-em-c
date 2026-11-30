@@ -1,8 +1,28 @@
-# Pong em C — Ultra Hard Edition
+# Pong em C
 
 Projeto acadêmico desenvolvido em linguagem C
 com programação estruturada, matrizes
 bidimensionais e interfaces TUI.
+
+## Versão Web
+
+O projeto também possui uma versão web independente,
+desenvolvida em linguagem C e compilada para WebAssembly
+por meio do Emscripten.
+
+A adaptação foi desenvolvida como uma extensão do
+projeto acadêmico original, permitindo sua execução
+diretamente no navegador.
+
+**[Jogar Pong online](https://pong-em-c-web.netlify.app/)**
+
+A versão web está hospedada na plataforma Netlify
+e não necessita de instalação de bibliotecas,
+compiladores ou programas adicionais para jogar.
+
+O código-fonte original, a estrutura e as funcionalidades
+da versão de terminal permanecem preservados neste
+repositório.
 
 ## Integrantes
 
@@ -32,30 +52,42 @@ Professor: Eleudson.
 
 ## Dependências
 
-    sudo apt update
-    sudo apt install build-essential git libncurses-dev unzip
+```bash
+sudo apt update
+sudo apt install build-essential git libncurses-dev unzip
+```
 
 ## Clonagem
 
-    git clone https://github.com/kawanagro/pong-em-c.git
-    cd pong-em-c
+```bash
+git clone https://github.com/kawanagro/pong-em-c.git
+cd pong-em-c
+```
 
 ## Compilação
 
-    make clean
-    make
+```bash
+make clean
+make
+```
 
 ## Execução
 
-    ./pong
+```bash
+./pong
+```
 
 ## Testes automatizados
 
-    make test
+```bash
+make test
+```
 
 ## Teste da biblioteca
 
-    ./tstbibtela
+```bash
+./tstbibtela
+```
 
 ## Controles
 
@@ -84,25 +116,29 @@ Vence quem atingir cinco pontos.
 
 Verifique utilizando:
 
-    stty size
+```bash
+stty size
+```
 
 ## Estrutura
 
-    pong-em-c/
-    |-- pong.c
-    |-- bibtela.c
-    |-- bibtela.h
-    |-- tstbibtela.c
-    |-- Makefile
-    |-- VERSION
-    |-- CHANGELOG.md
-    |-- src/
-    |   |-- fisica.c
-    |   |-- fisica.h
-    |   |-- adversario.c
-    |   |-- adversario.h
-    |-- tests/
-    |-- docs/
+```text
+pong-em-c/
+|-- pong.c
+|-- bibtela.c
+|-- bibtela.h
+|-- tstbibtela.c
+|-- Makefile
+|-- VERSION
+|-- CHANGELOG.md
+|-- src/
+|   |-- fisica.c
+|   |-- fisica.h
+|   |-- adversario.c
+|   |-- adversario.h
+|-- tests/
+|-- docs/
+```
 
 ## Documentação
 
