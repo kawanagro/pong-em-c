@@ -4,6 +4,7 @@
 #define LARGURA 60
 #define ALTURA 20
 #define RAQUETE 4
+#define PONTOS_VITORIA 5
 
 int main() {
 
@@ -33,7 +34,8 @@ int main() {
     nodelay(stdscr, TRUE);
 
     // Loop principal do jogo
-    while (1) {
+    while (pontos1 < PONTOS_VITORIA &&
+           pontos2 < PONTOS_VITORIA) {
 
         erase();
 
@@ -139,6 +141,34 @@ int main() {
         refresh();
 
         napms(80);
+    }
+
+    // Verificar se existe um vencedor
+    if (pontos1 >= PONTOS_VITORIA ||
+        pontos2 >= PONTOS_VITORIA) {
+
+        erase();
+
+        mvprintw(5, 20, "FIM DE JOGO!");
+
+        if (pontos1 >= PONTOS_VITORIA) {
+            mvprintw(8, 20, "Jogador 1 venceu!");
+        } else {
+            mvprintw(8, 20, "Jogador 2 venceu!");
+        }
+
+        // Exibir placar final
+        mvprintw(10, 20, "Placar: %d x %d",
+                 pontos1, pontos2);
+
+        mvprintw(13, 10,
+                 "Pressione qualquer tecla para sair.");
+
+        // Aguardar uma tecla
+        nodelay(stdscr, FALSE);
+        flushinp();
+        refresh();
+        getch();
     }
 
     endwin();
