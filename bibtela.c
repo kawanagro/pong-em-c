@@ -29,7 +29,22 @@ static void atualizar_se_necessario(void) {
 // Inicializar a tela
 void init_screen(int x, int y) {
     initscr();
+
+    if (x <= 0 || y <= 0 || LINES < x || COLS < y) {
+        endwin();
+        fprintf(stderr,
+                "Terminal muito pequeno ou dimensoes invalidas.\n");
+        exit(EXIT_FAILURE);
+    }
+
     my_screen = newwin(x, y, 0, 0);
+
+    if (my_screen == NULL) {
+        endwin();
+        fprintf(stderr, "Erro ao criar a janela.\n");
+        exit(EXIT_FAILURE);
+    }
+
     cbreak();
     echo();
     wrefresh(my_screen);
@@ -37,6 +52,11 @@ void init_screen(int x, int y) {
 
 // Encerrar a tela
 void end_screen(void) {
+    if (my_screen != NULL) {
+        delwin(my_screen);
+        my_screen = NULL;
+    }
+
     endwin();
 }
 
