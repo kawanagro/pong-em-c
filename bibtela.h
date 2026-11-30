@@ -57,4 +57,9 @@ void iniciar_cores(void);
 void ativar_cor(int cor);
 void desativar_cor(int cor);
 
+// Funcoes de otimizacao
+void ativar_modo_buffer(void);
+void desativar_modo_buffer(void);
+void limpar_teclado(void);
+
 #endif
