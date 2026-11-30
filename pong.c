@@ -1,374 +1,384 @@
-
-/*
- * Projeto Pong em C
- * Programacao Estruturada e Interface TUI
- * Utilizando a biblioteca bibtela4 adaptada.
- */
-
 #include "bibtela.h"
-
-/* ==================================================
- * CONSTANTES DO JOGO
- * ================================================== */
 
 #define LARGURA 60
 #define ALTURA 20
+#define TOPO 2
 #define RAQUETE 4
 #define PONTOS_VITORIA 5
-#define TOPO 2
+#define INTERVALO 80
 
-/* ==================================================
- * MOVIMENTACAO DO COMPUTADOR
- * ================================================== */
+/* Inicializa a matriz bidimensional. */
+void inicializar_matriz(char matriz[ALTURA+1][LARGURA+1]) {
+    int i, j;
 
-// Movimentacao automatica da raquete adversaria
-void mover_computador(int *raquete, int bola_y) {
-    int centro = *raquete + RAQUETE / 2;
-
-    if (bola_y < centro) {
-        mover_cima(raquete, TOPO + 1);
-    } else if (bola_y > centro) {
-        mover_baixo(raquete, ALTURA - RAQUETE);
+    for (i = 0; i <= ALTURA; i++) {
+        for (j = 0; j <= LARGURA; j++) {
+            matriz[i][j] = ' ';
+        }
     }
 }
 
-/* ==================================================
- * FUNCAO PRINCIPAL DA PARTIDA
- * ================================================== */
+/* Desenha as bordas do campo. */
+void desenhar_bordas(char matriz[ALTURA+1][LARGURA+1]) {
+    int i, j;
 
+    for (j = 0; j <= LARGURA; j++) {
+        matriz[0][j] = '-';
+        matriz[TOPO][j] = '-';
+        matriz[ALTURA][j] = '-';
+    }
+
+    for (i = 1; i < ALTURA; i++) {
+        if (i != TOPO) {
+            matriz[i][0] = '|';
+            matriz[i][LARGURA] = '|';
+        }
+    }
+
+    for (i = TOPO+1; i < ALTURA; i++) {
+        matriz[i][LARGURA/2] = ':';
+    }
+}
+
+/* Insere textos na matriz. */
+void inserir_texto(
+    char matriz[ALTURA+1][LARGURA+1],
+    int linha, int coluna, const char *texto
+) {
+    int i;
+
+    if (linha < 0 || linha > ALTURA ||
+        coluna < 0 || coluna > LARGURA) {
+        return;
+    }
+
+    for (i = 0; texto[i] != '\0' &&
+         coluna+i < LARGURA; i++) {
+        matriz[linha][coluna+i] = texto[i];
+    }
+}
+
+/* Insere o placar na parte superior. */
+void inserir_placar(
+    char matriz[ALTURA+1][LARGURA+1],
+    int pontos1, int pontos2, int modo
+) {
+    char texto[60];
+
+    snprintf(texto, sizeof(texto),
+             "JOGADOR 1: %d", pontos1);
+
+    inserir_texto(matriz, 1, 3, texto);
+    inserir_texto(matriz, 1, 29, "X");
+
+    snprintf(texto, sizeof(texto),
+             modo == 1 ? "COMPUTADOR: %d" :
+                         "JOGADOR 2: %d",
+             pontos2);
+
+    inserir_texto(matriz, 1, 38, texto);
+}
+
+/* Insere as duas raquetes. */
+void inserir_raquetes(
+    char matriz[ALTURA+1][LARGURA+1],
+    int raquete1, int raquete2
+) {
+    int i;
+
+    for (i = 0; i < RAQUETE; i++) {
+        matriz[raquete1+i][2] = '#';
+        matriz[raquete2+i][LARGURA-2] = '#';
+    }
+}
+
+/* Insere a bola. */
+void inserir_bola(
+    char matriz[ALTURA+1][LARGURA+1],
+    int bola_x, int bola_y
+) {
+    if (bola_x > 0 && bola_x < LARGURA &&
+        bola_y > TOPO && bola_y < ALTURA) {
+        matriz[bola_y][bola_x] = 'O';
+    }
+}
+
+/* Exibe a matriz com a biblioteca bibtela. */
+void exibir_matriz(
+    char matriz[ALTURA+1][LARGURA+1]
+) {
+    int i, j, cor;
+    char elemento;
+
+    clear_screen();
+
+    for (i = 0; i <= ALTURA; i++) {
+        for (j = 0; j <= LARGURA; j++) {
+
+            elemento = matriz[i][j];
+
+            if (elemento == ' ') {
+                continue;
+            }
+
+            if (i == 1 && j > 0 && j < LARGURA) {
+                cor = COR_PLACAR;
+            } else if (elemento == 'O') {
+                cor = COR_BOLA;
+            } else if (elemento == '#') {
+                cor = j < LARGURA/2 ?
+                      COR_JOGADOR1 : COR_JOGADOR2;
+            } else {
+                cor = COR_BORDA;
+            }
+
+            ativar_cor(cor);
+            xyprintch(i, j, elemento);
+            desativar_cor(cor);
+        }
+    }
+}
+
+/* Movimentacao do adversario automatico. */
+void mover_computador(int *raquete, int bola_y) {
+    int centro = *raquete + RAQUETE/2;
+
+    if (bola_y < centro) {
+        mover_cima(raquete, TOPO+1);
+    } else if (bola_y > centro) {
+        mover_baixo(raquete, ALTURA-RAQUETE);
+    }
+}
+
+/* Reinicia a bola depois de um ponto. */
+void reiniciar_bola(
+    int *bola_x, int *bola_y,
+    int *dx, int *dy, int direcao
+) {
+    *bola_x = LARGURA/2;
+    *bola_y = (TOPO+ALTURA)/2;
+    *dx = direcao;
+    *dy = -*dy;
+}
+
+/* Tela de vitoria. */
+void exibir_vitoria(int pontos1, int pontos2, int modo) {
+
+    clear_screen();
+
+    if (pontos1 == PONTOS_VITORIA) {
+        ativar_cor(COR_JOGADOR1);
+        xyprint(5, 18, "JOGADOR 1 VENCEU!");
+        desativar_cor(COR_JOGADOR1);
+    } else {
+        ativar_cor(COR_JOGADOR2);
+
+        xyprint(5, 18, modo == 1 ?
+                "COMPUTADOR VENCEU!" :
+                "JOGADOR 2 VENCEU!");
+
+        desativar_cor(COR_JOGADOR2);
+    }
+
+    ativar_cor(COR_PLACAR);
+
+    xyprint(8, 18, "PLACAR FINAL");
+    xyprintint(10, 23, "%d", pontos1);
+    xyprint(10, 25, "X");
+    xyprintint(10, 27, "%d", pontos2);
+
+    desativar_cor(COR_PLACAR);
+
+    xyprint(13, 10,
+            "Pressione uma tecla para voltar.");
+
+    atualizar_tela();
+    limpar_teclado();
+    ler_tecla();
+}
+
+/* Funcao principal da partida. */
 void jogar(int modo) {
 
-    // Posicoes iniciais das raquetes
+    char matriz[ALTURA+1][LARGURA+1];
+
     int raquete1 = 10;
     int raquete2 = 10;
 
-    // Pontuacao inicial
     int pontos1 = 0;
     int pontos2 = 0;
 
-    // Posicao inicial da bola
-    int bola_x = LARGURA / 2;
-    int bola_y = (TOPO + ALTURA) / 2;
+    int bola_x = LARGURA/2;
+    int bola_y = (TOPO+ALTURA)/2;
 
-    // Direcao da bola
     int dx = 1;
     int dy = 1;
 
-    // Variaveis auxiliares
     int tecla;
-    int i;
     int contador = 0;
+    int sair = 0;
+    int teclas_lidas;
 
-    // Ativar interatividade e otimizacao
     ativar_interatividade();
     ativar_modo_buffer();
-
-    /* ==============================================
-     * LOOP PRINCIPAL DO JOGO
-     * ============================================== */
+    limpar_teclado();
 
     while (pontos1 < PONTOS_VITORIA &&
-           pontos2 < PONTOS_VITORIA) {
+           pontos2 < PONTOS_VITORIA &&
+           !sair) {
 
-        /* ==========================================
-         * CAPTURA DO TECLADO
-         * ========================================== */
+        teclas_lidas = 0;
 
-        tecla = ler_tecla();
+        /* Interatividade pelo teclado. */
+        while (teclas_lidas < 16 &&
+               (tecla = ler_tecla()) != ERR) {
 
-        if (tecla == 'q' || tecla == 'Q') {
+            teclas_lidas++;
+
+            switch (tecla) {
+
+                case 'q':
+                case 'Q':
+                    sair = 1;
+                    break;
+
+                case 'w':
+                case 'W':
+                    mover_cima(&raquete1, TOPO+1);
+                    break;
+
+                case 's':
+                case 'S':
+                    mover_baixo(&raquete1,
+                                ALTURA-RAQUETE);
+                    break;
+
+                case KEY_UP:
+                    if (modo == 2) {
+                        mover_cima(&raquete2, TOPO+1);
+                    }
+                    break;
+
+                case KEY_DOWN:
+                    if (modo == 2) {
+                        mover_baixo(&raquete2,
+                                    ALTURA-RAQUETE);
+                    }
+                    break;
+            }
+
+            if (sair) {
+                break;
+            }
+        }
+
+        if (sair) {
             break;
         }
 
-        /* ==========================================
-         * MOVIMENTACAO DOS JOGADORES
-         * ========================================== */
-
-        // Jogador 1
-        if (tecla == 'w' || tecla == 'W') {
-            mover_cima(&raquete1, TOPO + 1);
+        /* Modo contra o computador. */
+        if (modo == 1 && ++contador >= 3) {
+            mover_computador(&raquete2, bola_y);
+            contador = 0;
         }
 
-        if (tecla == 's' || tecla == 'S') {
-            mover_baixo(&raquete1, ALTURA - RAQUETE);
-        }
-
-        // Modo de dois jogadores
-        if (modo == 2) {
-            if (tecla == KEY_UP) {
-                mover_cima(&raquete2, TOPO + 1);
-            }
-
-            if (tecla == KEY_DOWN) {
-                mover_baixo(&raquete2,
-                            ALTURA - RAQUETE);
-            }
-        }
-
-        // Modo contra o computador
-        if (modo == 1) {
-            contador++;
-
-            if (contador >= 3) {
-                mover_computador(&raquete2, bola_y);
-                contador = 0;
-            }
-        }
-
-        /* ==========================================
-         * MOVIMENTACAO DA BOLA
-         * ========================================== */
-
+        /* Movimentacao da bola. */
         bola_x += dx;
         bola_y += dy;
 
-        /* ==========================================
-         * SISTEMA DE COLISOES
-         * ========================================== */
-
-        // Colisao com as paredes horizontais
-        if (bola_y <= TOPO + 1 ||
-            bola_y >= ALTURA - 1) {
-            dy = -dy;
+        /* Colisao com paredes. */
+        if (bola_y <= TOPO+1) {
+            bola_y = TOPO+1;
+            dy = 1;
+        } else if (bola_y >= ALTURA-1) {
+            bola_y = ALTURA-1;
+            dy = -1;
         }
 
-        // Colisao com a raquete esquerda
+        /* Colisao com raquete esquerda. */
         if (bola_x == 3 && dx < 0 &&
             bola_y >= raquete1 &&
-            bola_y < raquete1 + RAQUETE) {
-            dx = -dx;
-        }
-
-        // Colisao com a raquete direita
-        if (bola_x == LARGURA - 3 && dx > 0 &&
-            bola_y >= raquete2 &&
-            bola_y < raquete2 + RAQUETE) {
-            dx = -dx;
-        }
-
-        /* ==========================================
-         * SISTEMA DE PONTUACAO
-         * ========================================== */
-
-        // Ponto do jogador 2 ou computador
-        if (bola_x <= 0) {
-            pontos2++;
-
-            bola_x = LARGURA / 2;
-            bola_y = (TOPO + ALTURA) / 2;
-
+            bola_y < raquete1+RAQUETE) {
             dx = 1;
         }
 
-        // Ponto do jogador 1
-        if (bola_x >= LARGURA) {
-            pontos1++;
-
-            bola_x = LARGURA / 2;
-            bola_y = (TOPO + ALTURA) / 2;
-
+        /* Colisao com raquete direita. */
+        if (bola_x == LARGURA-3 && dx > 0 &&
+            bola_y >= raquete2 &&
+            bola_y < raquete2+RAQUETE) {
             dx = -1;
         }
 
-        /* ==========================================
-         * RENDERIZACAO DO JOGO
-         * ========================================== */
+        /* Pontuacao. */
+        if (bola_x <= 0) {
+            pontos2++;
 
-        // Limpar o quadro anterior
-        clear_screen();
+            reiniciar_bola(&bola_x, &bola_y,
+                           &dx, &dy, 1);
 
-        // Desenhar as bordas
-        ativar_cor(COR_BORDA);
+        } else if (bola_x >= LARGURA) {
+            pontos1++;
 
-        xyhline(0, 0, LARGURA, "-");
-
-        xyprintch(1, 0, '|');
-        xyprintch(1, LARGURA, '|');
-
-        xyhline(TOPO, 0, LARGURA, "-");
-        xyhline(ALTURA, 0, LARGURA, "-");
-
-        xyvline(0, TOPO + 1, ALTURA - 1, "|");
-
-        xyvline(LARGURA, TOPO + 1,
-                ALTURA - 1, "|");
-
-        xyvline(LARGURA / 2, TOPO + 1,
-                ALTURA - 1, ":");
-
-        desativar_cor(COR_BORDA);
-
-        /* ==========================================
-         * PLACAR SUPERIOR
-         * ========================================== */
-
-        ativar_cor(COR_PLACAR);
-
-        xyprint(1, 3, "JOGADOR 1:");
-        xyprintint(1, 14, "%d", pontos1);
-
-        xyprint(1, 29, "X");
-
-        if (modo == 1) {
-            xyprint(1, 38, "COMPUTADOR:");
-        } else {
-            xyprint(1, 38, "JOGADOR 2:");
+            reiniciar_bola(&bola_x, &bola_y,
+                           &dx, &dy, -1);
         }
 
-        xyprintint(1, 51, "%d", pontos2);
+        /* Montagem da matriz bidimensional. */
+        inicializar_matriz(matriz);
+        desenhar_bordas(matriz);
+        inserir_placar(matriz, pontos1, pontos2, modo);
+        inserir_raquetes(matriz, raquete1, raquete2);
+        inserir_bola(matriz, bola_x, bola_y);
+        exibir_matriz(matriz);
 
-        desativar_cor(COR_PLACAR);
-
-        /* ==========================================
-         * DESENHO DAS RAQUETES
-         * ========================================== */
-
-        // Raquete do jogador 1
-        ativar_cor(COR_JOGADOR1);
-
-        for (i = 0; i < RAQUETE; i++) {
-            xyprintch(raquete1 + i, 2, '#');
-        }
-
-        desativar_cor(COR_JOGADOR1);
-
-        // Raquete do jogador 2 ou computador
-        ativar_cor(COR_JOGADOR2);
-
-        for (i = 0; i < RAQUETE; i++) {
-            xyprintch(raquete2 + i,
-                      LARGURA - 2, '#');
-        }
-
-        desativar_cor(COR_JOGADOR2);
-
-        /* ==========================================
-         * DESENHO DA BOLA
-         * ========================================== */
-
-        ativar_cor(COR_BOLA);
-
-        xyprintch(bola_y, bola_x, 'O');
-
-        desativar_cor(COR_BOLA);
-
-        /* ==========================================
-         * EXIBICAO DOS CONTROLES
-         * ========================================== */
-
-        if (modo == 1) {
-            xyprint(22, 2,
-                    "W/S: Jogador | Q: Sair");
-        } else {
-            xyprint(22, 2,
-                    "W/S: J1 | Setas: J2 | Q: Sair");
-        }
-
-        /* ==========================================
-         * ATUALIZACAO DO QUADRO
-         * ========================================== */
+        xyprint(22, 2, modo == 1 ?
+                "W/S: Jogador | Q: Sair" :
+                "W/S: J1 | Setas: J2 | Q: Sair");
 
         atualizar_tela();
-
-        aguardar(80);
+        aguardar(INTERVALO);
     }
 
-    // Restaurar o funcionamento normal da tela
     desativar_modo_buffer();
     desativar_interatividade();
     limpar_teclado();
 
-    /* ==============================================
-     * TELA DE VITORIA
-     * ============================================== */
+    if (!sair &&
+        (pontos1 == PONTOS_VITORIA ||
+         pontos2 == PONTOS_VITORIA)) {
 
-    if (pontos1 == PONTOS_VITORIA ||
-        pontos2 == PONTOS_VITORIA) {
-
-        clear_screen();
-
-        // Vitoria do jogador 1
-        if (pontos1 == PONTOS_VITORIA) {
-            ativar_cor(COR_JOGADOR1);
-
-            xyprint(5, 18, "JOGADOR 1 VENCEU!");
-
-            desativar_cor(COR_JOGADOR1);
-
-        } else {
-
-            // Vitoria do jogador 2 ou computador
-            ativar_cor(COR_JOGADOR2);
-
-            if (modo == 1) {
-                xyprint(5, 18,
-                        "COMPUTADOR VENCEU!");
-            } else {
-                xyprint(5, 18,
-                        "JOGADOR 2 VENCEU!");
-            }
-
-            desativar_cor(COR_JOGADOR2);
-        }
-
-        // Exibir placar final
-        ativar_cor(COR_PLACAR);
-
-        xyprint(8, 18, "Placar final:");
-
-        xyprintint(10, 23, "%d", pontos1);
-        xyprint(10, 25, "X");
-        xyprintint(10, 27, "%d", pontos2);
-
-        desativar_cor(COR_PLACAR);
-
-        xyprint(13, 10,
-                "Pressione uma tecla para continuar.");
-
-        atualizar_tela();
-
-        limpar_teclado();
-        ler_tecla();
+        exibir_vitoria(pontos1, pontos2, modo);
     }
 }
 
-/* ==================================================
- * TELA DE INSTRUCOES
- * ================================================== */
-
+/* Tela de instrucoes. */
 void instrucoes(void) {
+
     clear_screen();
 
     ativar_cor(COR_PLACAR);
-
     xyprint(2, 20, "INSTRUCOES");
-
     desativar_cor(COR_PLACAR);
 
-    // Modos de jogo
     xyprint(4, 5, "MODOS DE JOGO:");
     xyprint(5, 5, "1 jogador: contra o computador");
     xyprint(6, 5, "2 jogadores: multiplayer local");
 
-    // Controles do jogador 1
     ativar_cor(COR_JOGADOR1);
 
-    xyprint(8, 5, "Jogador 1:");
+    xyprint(8, 5, "JOGADOR 1");
     xyprint(9, 5, "W - Subir");
     xyprint(10, 5, "S - Descer");
 
     desativar_cor(COR_JOGADOR1);
-
-    // Controles do jogador 2
     ativar_cor(COR_JOGADOR2);
 
-    xyprint(12, 5, "Jogador 2:");
+    xyprint(12, 5, "JOGADOR 2");
     xyprint(13, 5, "Seta para cima - Subir");
     xyprint(14, 5, "Seta para baixo - Descer");
 
     desativar_cor(COR_JOGADOR2);
 
-    // Regras gerais
     xyprint(16, 5, "Q - Voltar ao menu");
     xyprint(17, 5, "Vence quem fizer 5 pontos.");
 
@@ -376,51 +386,38 @@ void instrucoes(void) {
             "Pressione uma tecla para voltar.");
 
     atualizar_tela();
-
     limpar_teclado();
     ler_tecla();
 }
 
-/* ==================================================
- * MENU PRINCIPAL
- * ================================================== */
-
+/* Menu principal. */
 int main(void) {
+
     int opcao;
 
-    // Configurar localizacao
     setlocale(LC_ALL, "");
 
-    // Inicializar a biblioteca bibtela
     init_screen(24, 65);
-
-    // Inicializar o sistema de cores
     iniciar_cores();
 
     while (1) {
 
         clear_screen();
 
-        // Titulo do jogo
         ativar_cor(COR_PLACAR);
-
         xyprint(2, 23, "PONG EM C");
-
         desativar_cor(COR_PLACAR);
 
-        // Opcoes do menu
         xyprint(6, 15, "1 - Jogar contra o computador");
         xyprint(8, 15, "2 - Jogar com dois jogadores");
         xyprint(10, 15, "3 - Instrucoes");
         xyprint(12, 15, "4 - Sair");
-
         xyprint(15, 15, "Escolha uma opcao:");
 
         atualizar_tela();
 
         opcao = ler_tecla();
 
-        // Processar a opcao selecionada
         switch (opcao) {
 
             case '1':
