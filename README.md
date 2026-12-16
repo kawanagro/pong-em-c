@@ -28,7 +28,7 @@ repositório.
 
 - Kawan Bezerra
 - Carlos Vinicius
-
+Carlos Vinicius estava sem notebook, e fizemos o projeto no notebook de Kawan.
 Professor: Eleudson.
 
 ## Funcionalidades
